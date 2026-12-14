@@ -1,0 +1,41 @@
+modLoader = "javafml"
+loaderVersion = "${neoforge_loader_version_range}"
+license = "Apache-2.0"
+issueTrackerURL = "https://github.com/WiIIiam278/HuskHomes/issues"
+
+[[mods]]
+modId = "huskhomes"
+version = "${version}"
+displayName = "HuskHomes"
+description = "${description}"
+logoFile = "assets/huskhomes/icon.png"
+authors = "William278"
+displayURL = "https://william278.net/project/huskhomes/"
+
+[[dependencies.huskhomes]]
+modId = "neoforge"
+type = "required"
+versionRange = "${neoforge_version_range}"
+ordering = "NONE"
+side = "SERVER"
+
+[[dependencies.huskhomes]]
+modId = "minecraft"
+type = "required"
+versionRange = "${neoforge_minecraft_version_range}"
+ordering = "NONE"
+side = "SERVER"
+
+[[dependencies.huskhomes]]
+modId = "luckperms"
+type = "optional"
+versionRange = "[5.4,)"
+ordering = "AFTER"
+side = "SERVER"
+
+[[dependencies.huskhomes]]
+modId = "impactor"
+type = "optional"
+versionRange = "*"
+ordering = "AFTER"
+side = "SERVER"

@@ -55,8 +55,8 @@ publishing {
 }
 
 allprojects {
-    // Fabric projects are configured by fabric/build.gradle.kts
-    if (isFabricProject(project)) {
+    // Fabric & NeoForge projects are configured by their own build.gradle.kts
+    if (isModProject(project)) {
         return
     }
 
@@ -107,7 +107,7 @@ allprojects {
 }
 
 subprojects {
-    if (isFabricProject(project)) {
+    if (isModProject(project)) {
         return
     }
 
@@ -204,4 +204,12 @@ def versionMetadata() {
 
 static boolean isFabricProject(Project project) {
     return project.path == ':fabric' || project.path.startsWith(':fabric:')
+}
+
+static boolean isNeoForgeProject(Project project) {
+    return project.path == ':neoforge'
+}
+
+static boolean isModProject(Project project) {
+    return isFabricProject(project) || isNeoForgeProject(project)
 }
